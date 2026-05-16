@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel ="stylesheet"  href ="/style/styles.css">
+</head>
+<body>
+    <div id="header">
+        <h1>Company Dashboard</h1>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Department</h2>
+            <div class="from-group">
+                <input type="text" id="dept-name" placeholder="Name">
+                <input type="text" id="dept-desc" placeholder="Desc">
+                <button onclick="addDepartment()">Add</button>
+            </div>
+            <ul id="department-list" class="item-list"></ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Employee</h2>
+            <div class="from-group-vertical">
+                <input type="text" id="emp-name" placeholder="Name">
+                <input type="text" id="emp-surname" placeholder="Surname">
+                <input type="text" id="emp-dept" placeholder="Department">
+                <input type="number" id="emp-salary" placeholder="Salary">
+                <input type="password" id="emp-password" placeholder="Password">
+                <button onclick="addEmployee()">Add</button>
+            </div>
+            <ul id="employee-list" class="item-list"></ul>
+        </div>
+    </div>
+    <script src="/scripts/dashboard.js"></script>
+</body>
+</html> 

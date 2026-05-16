@@ -1,0 +1,11 @@
+flask
+mysql
+flask-migrate
+flask-sqlalchemy
+flask-cors
+flask-limiter
+flask-jwt-extended
+pymysql
+#pip install -r requirements.txt
+werkzeug
+pydantic

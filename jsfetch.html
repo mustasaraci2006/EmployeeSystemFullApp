@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        async function getToken() {
+            //POST
+            const result2 = await fetch("http://localhost:5000/auth/login",
+                {
+                    method: "POST", // POST DELETE PATCH
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ "name": "demo", "password": "demo" })
+                })
+
+            if (!result2.ok) {
+                console.log("Something went wrong")
+            }
+
+            const response2 = await result2.json()
+            console.log(response2)
+            return response2.access_token
+        }
+
+        async function callApi() {
+            let token = localStorage.getItem("token");
+            if (token == null || token == undefined) {
+                token = await getToken();
+                localStorage.setItem("token", token);
+            }
+
+            //POST
+            const result2 = await fetch("http://localhost:5000/employees/",
+                {
+                    method: "GET", // POST DELETE PATCH
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+
+                })
+
+            console.log(result2);
+            if (!result2.ok) {
+                console.log("Something went wrong")
+            }
+
+            const response2 = await result2.json()
+            console.log(response2)
+            response2.data.forEach(element => {
+                document.write(element.name)
+
+            });
+        }
+
+        callApi();
+
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>
